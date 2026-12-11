@@ -86,8 +86,6 @@ npm install @capgo/capacitor-persistent-account
 npx cap sync
 ```
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -102,6 +100,8 @@ This plugin is a focused, lightweight package. If you need a broader native feat
 - [`@capgo/capacitor-secure-storage`](https://github.com/Cap-go/capacitor-secure-storage) ([docs](https://capgo.app/docs/plugins/secure-storage/)) — `capacitor-persistent-account` is a minimal two-method (`saveAccount`/`readAccount`) wrapper for one reinstall-persisted account payload; use `capacitor-secure-storage` for general multi-key encrypted KV storage.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 

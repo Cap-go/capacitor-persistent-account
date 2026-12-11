@@ -1,0 +1,20 @@
+{
+  "selfRepo": "Cap-go/capacitor-persistent-account",
+  "selfPlugin": "@capgo/capacitor-persistent-account",
+  "peers": [
+    {
+      "peerRepo": "Cap-go/capacitor-native-biometric",
+      "peerBranch": "main",
+      "peerPlugin": "@capgo/capacitor-native-biometric",
+      "role": "subset",
+      "sharedScope": [
+        "Reinstall-persisted iOS Keychain / Android encrypted storage"
+      ],
+      "outOfScope": [
+        "Biometric verification prompts and general multi-key CRUD"
+      ],
+      "lastReviewedPeerSha": "b2fb1ff2c9802b9efa3027ec0c7fa07f8fe8366c",
+      "recordedAt": "2026-12-11T12:00:00.000Z"
+    }
+  ]
+}

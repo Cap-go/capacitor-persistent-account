@@ -88,6 +88,21 @@ npx cap sync
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Need more features? Full-suite Capgo plugins
+
+This plugin is a focused, lightweight package. If you need a broader native feature set in one plugin:
+
+- [`@capgo/capacitor-native-biometric`](https://github.com/Cap-go/capacitor-native-biometric) ([docs](https://capgo.app/docs/plugins/native-biometric/)) — Need more than Storing user account data securely in native Keychain / persistent storage so it survives app reinstalls? `@capgo/capacitor-native-biometric` includes this plus Biometric authentication prompts and multi-key encrypted credential/data APIs (`capacitor-native-biometric`), or general multi-key KV storage with prefixing/listing (`capacitor-secure-storage`).
+
+### Complementary Capgo plugins
+
+- [`@capgo/capacitor-secure-storage`](https://github.com/Cap-go/capacitor-secure-storage) ([docs](https://capgo.app/docs/plugins/secure-storage/)) — `capacitor-persistent-account` is a minimal two-method (`saveAccount`/`readAccount`) wrapper for one reinstall-persisted account payload; use `capacitor-secure-storage` for general multi-key encrypted KV storage.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`readAccount()`](#readaccount)

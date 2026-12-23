@@ -2,7 +2,7 @@
 
 <a id="capgocapacitor-persistent-account"></a>
 
-Store a user's account data in native storage from your Capacitor app, so it can still be there after a delete and reinstall. The iOS Keychain keeps it, while on Android retention after uninstall depends on the system. Install `@capgo/capacitor-persistent-account` on iOS (Keychain), Android (`AccountManager`), and Web (web uses `localStorage` under `capacitor_persistent_account`, which does not survive clearing site data). Usable in Ionic and plain Capacitor apps.
+Store a user's account data in platform-specific storage from your Capacitor app. On supported native platforms, account data can still be there after a delete and reinstall when the OS keeps it: iOS uses the Keychain, and Android uses `AccountManager` (retention after uninstall on Android depends on system preservation). Install `@capgo/capacitor-persistent-account` on iOS (Keychain), Android (`AccountManager`), and Web (web uses `localStorage` under `capacitor_persistent_account`, which does not survive clearing site data). Usable in Ionic and plain Capacitor apps.
 
 <a href="https://capgo.app/?ref=plugin_persistent_account"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-persistent-account" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -15,7 +15,7 @@ Store a user's account data in native storage from your Capacitor app, so it can
 > 🤖 **Building with an AI coding agent?** Install [Capgo skills](https://capgo.app/skills/?ref=plugin_persistent_account) so Claude Code, Codex, Cursor, Copilot, or Gemini CLI know how to install and use `@capgo/capacitor-persistent-account` in your Capacitor app: `npx skills add Cap-go/capgo-skills`. Then ask your agent: *"Add @capgo/capacitor-persistent-account to my Capacitor app and wire it up."* [Agent setup guides](https://capgo.app/agents/?ref=plugin_persistent_account) · [Hosted MCP](https://capgo.app/docs/ai/mcp/?ref=plugin_persistent_account)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Cap-go/capacitor-persistent-account/main/assets/github-social-preview.png" alt="Capacitor persistent account plugin: Ionic and Capacitor secure storage with iOS Keychain and Android AccountManager" width="300" />
+  <img src="https://raw.githubusercontent.com/Cap-go/capacitor-persistent-account/main/assets/github-social-preview.png" alt="Capacitor persistent account plugin for Ionic and Capacitor: native secure storage on iOS Keychain and Android AccountManager" width="300" />
 </p>
 
 ## Built and maintained with AI
@@ -40,7 +40,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Documentation
 
-The most complete doc is the [Capacitor Persistent Account plugin documentation](https://capgo.app/docs/plugins/persistent-account/) (Capacitor secure storage, iOS Keychain, and persist data after reinstall).
+The most complete doc is the [Capacitor Persistent Account plugin documentation](https://capgo.app/docs/plugins/persistent-account/) (native secure storage on iOS Keychain and Android `AccountManager`, persist data after reinstall on those platforms; Web falls back to unencrypted JSON in `localStorage`).
 
 ## Compatibility
 

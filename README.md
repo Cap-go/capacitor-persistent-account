@@ -1,6 +1,8 @@
-# @capgo/capacitor-persistent-account
+# Capacitor Persistent Account Plugin: iOS Keychain and Android Account Storage
 
-Store a user's account data in native storage from your Capacitor app, so it can still be there after a delete and reinstall. The iOS Keychain keeps it, while on Android retention after uninstall depends on the system.
+<a id="capgocapacitor-persistent-account"></a>
+
+Store a user's account data in platform-specific storage from your Capacitor app. On supported native platforms, account data can still be there after a delete and reinstall when the OS keeps it: iOS uses the Keychain, and Android uses `AccountManager` (retention after uninstall on Android depends on system preservation). Install `@capgo/capacitor-persistent-account` on iOS (Keychain), Android (`AccountManager`), and Web (web uses `localStorage` under `capacitor_persistent_account`, which does not survive clearing site data). Usable in Ionic and plain Capacitor apps.
 
 <a href="https://capgo.app/?ref=plugin_persistent_account"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-persistent-account" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -13,7 +15,7 @@ Store a user's account data in native storage from your Capacitor app, so it can
 > 🤖 **Building with an AI coding agent?** Install [Capgo skills](https://capgo.app/skills/?ref=plugin_persistent_account) so Claude Code, Codex, Cursor, Copilot, or Gemini CLI know how to install and use `@capgo/capacitor-persistent-account` in your Capacitor app: `npx skills add Cap-go/capgo-skills`. Then ask your agent: *"Add @capgo/capacitor-persistent-account to my Capacitor app and wire it up."* [Agent setup guides](https://capgo.app/agents/?ref=plugin_persistent_account) · [Hosted MCP](https://capgo.app/docs/ai/mcp/?ref=plugin_persistent_account)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Cap-go/capacitor-persistent-account/main/assets/github-social-preview.png" alt="@capgo/capacitor-persistent-account for Capacitor apps" width="300" />
+  <img src="https://raw.githubusercontent.com/Cap-go/capacitor-persistent-account/main/assets/github-social-preview.png" alt="Capacitor persistent account plugin for Ionic and Capacitor: native secure storage on iOS Keychain and Android AccountManager" width="300" />
 </p>
 
 ## Built and maintained with AI
@@ -38,7 +40,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/persistent-account/
+The most complete doc is the [Capacitor Persistent Account plugin documentation](https://capgo.app/docs/plugins/persistent-account/) (native secure storage on iOS Keychain and Android `AccountManager`, persist data after reinstall on those platforms; Web falls back to unencrypted JSON in `localStorage`).
 
 ## Compatibility
 
@@ -51,19 +53,6 @@ The most complete doc is available here: https://capgo.app/docs/plugins/persiste
 | v5.\*.\*       | v5.\*.\*                | ❌          |
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
-
-## Migrating from v8 to v9
-
-v9 of `@capgo/capacitor-persistent-account` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-persistent-account@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Install
 
@@ -86,6 +75,19 @@ npm install @capgo/capacitor-persistent-account
 npx cap sync
 ```
 
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-persistent-account` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-persistent-account@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -93,11 +95,11 @@ npx cap sync
 
 This plugin is a focused, lightweight package. If you need a broader native feature set in one plugin:
 
-- [`@capgo/capacitor-native-biometric`](https://github.com/Cap-go/capacitor-native-biometric) ([docs](https://capgo.app/docs/plugins/native-biometric/)) — Need more than Storing user account data securely in native Keychain / persistent storage so it survives app reinstalls? `@capgo/capacitor-native-biometric` includes this plus Biometric authentication prompts and multi-key encrypted credential/data APIs (`capacitor-native-biometric`), or general multi-key KV storage with prefixing/listing (`capacitor-secure-storage`).
+- [`@capgo/capacitor-native-biometric`](https://github.com/Cap-go/capacitor-native-biometric) ([docs](https://capgo.app/docs/plugins/native-biometric/)): Need more than Storing user account data securely in native Keychain / persistent storage so it survives app reinstalls? `@capgo/capacitor-native-biometric` includes this plus Biometric authentication prompts and multi-key encrypted credential/data APIs (`capacitor-native-biometric`), or general multi-key KV storage with prefixing/listing (`capacitor-secure-storage`).
 
 ### Complementary Capgo plugins
 
-- [`@capgo/capacitor-secure-storage`](https://github.com/Cap-go/capacitor-secure-storage) ([docs](https://capgo.app/docs/plugins/secure-storage/)) — `capacitor-persistent-account` is a minimal two-method (`saveAccount`/`readAccount`) wrapper for one reinstall-persisted account payload; use `capacitor-secure-storage` for general multi-key encrypted KV storage.
+- [`@capgo/capacitor-secure-storage`](https://github.com/Cap-go/capacitor-secure-storage) ([docs](https://capgo.app/docs/plugins/secure-storage/)): `capacitor-persistent-account` is a minimal two-method (`saveAccount`/`readAccount`) wrapper for one reinstall-persisted account payload; use `capacitor-secure-storage` for general multi-key encrypted KV storage.
 <!-- capgo-related-plugins:end -->
 
 ## API
